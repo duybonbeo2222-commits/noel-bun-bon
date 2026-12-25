@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Gửi Bun — Đêm Noel của em</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Lora:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <div class="viewport-bg">
+      <main id="app" aria-label="Quà Giáng sinh gửi Bun">
+        <!-- Top HUD -->
+        <header class="hud">
+          <div id="stage-pill" class="stage-pill is-hidden">01 · CHUYẾN BAY</div>
+          <button
+            type="button"
+            class="hud-icon-btn"
+            data-audio-toggle
+            aria-label="Bật/tắt nhạc"
+          >
+            ♪
+          </button>
+        </header>
+
+        <!-- INTRO -->
+        <section id="stage-intro" class="stage is-active">
+          <div class="intro-card">
+            <div class="intro-star-badge" aria-hidden="true">✦</div>
+            <p class="eyebrow">Đêm Giáng Sinh 2026</p>
+            <h1 class="title-serif" id="intro-title" style="font-family: Lora, Georgia, serif; text-wrap: balance">Gửi Bun — Đêm Noel của em</h1>
+            <p class="subtitle">Anh giấu lá thư cho em trong năm ngôi sao</p>
+            <div class="intro-meta" id="intro-meta">Bỏn ♥ Bun</div>
+            <div class="intro-actions">
+              <button type="button" id="btn-start" class="btn btn-primary">
+                Bắt đầu hành trình →
+              </button>
+            </div>
+            <p class="intro-hint">Mở âm lượng nhỏ để nghe hộp nhạc Noel nhé</p>
+          </div>
+        </section>
+
+        <!-- STAGE 1 · SANTA PARACHUTE FLIGHT -->
+        <section id="stage-flight" class="stage stage--full" aria-label="Nhảy dù cùng ông Noel">
+          <canvas id="flight-canvas"></canvas>
+          <div class="flight-overlay-top">
+            <span class="flight-tip">Vuốt màn hình hoặc dùng nút để đáp xuống ngôi sao ★</span>
+          </div>
+          <div id="flight-toast" class="flight-status-toast">Hạ cánh hoàn hảo! ✨</div>
+          <div class="flight-controls">
+            <button type="button" id="btn-left" class="arrow-btn" aria-label="Sang trái">←</button>
+            <button type="button" id="btn-autoland" class="btn btn-primary btn-sm">
+              Tự hạ cánh
+            </button>
+            <button type="button" id="btn-right" class="arrow-btn" aria-label="Sang phải">→</button>
+          </div>
+        </section>
+
+        <!-- STAGE 2 · LIGHT THE 5 STARS -->
+        <section id="stage-stars" class="stage" aria-label="Thắp sáng năm ngôi sao">
+          <div class="stars-header">
+            <p class="eyebrow">Chạm từng ngôi sao</p>
+            <h2 class="title-serif">Thắp sáng cây thông Noel</h2>
+            <div id="stars-progress" class="stars-progress" aria-live="polite"></div>
+          </div>
+
+          <div class="tree-wrap" id="tree-wrap">
+            <svg class="tree-svg" viewBox="0 0 310 340" aria-hidden="true">
+              <defs>
+                <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2c8a62" />
+                  <stop offset="100%" stop-color="#174d38" />
+                </linearGradient>
+                <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#247855" />
+                  <stop offset="100%" stop-color="#103a2a" />
+                </linearGradient>
+                <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(246,201,103,0.32)" />
+                  <stop offset="100%" stop-color="rgba(246,201,103,0)" />
+                </radialGradient>
+              </defs>
+              <ellipse cx="155" cy="312" rx="115" ry="22" fill="url(#floorGlow)" />
+              <rect x="134" y="274" width="42" height="38" rx="6" fill="#6b3e26" />
+              <!-- Tree tiers -->
+              <polygon points="155,140 52,276 258,276" fill="url(#treeGrad2)" />
+              <polygon points="155,86 74,210 236,210" fill="url(#treeGrad1)" />
+              <polygon points="155,34 98,142 212,142" fill="#32996d" />
+              <!-- Garlands -->
+              <path d="M114 134 Q155 156 196 134" fill="none" stroke="#f6c967" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7" />
+              <path d="M88 198 Q155 228 222 198" fill="none" stroke="#f6c967" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7" />
+              <path d="M64 260 Q155 292 246 260" fill="none" stroke="#f6c967" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7" />
+              <!-- Ornaments -->
+              <circle cx="122" cy="184" r="6" fill="#e04352" />
+              <circle cx="192" cy="176" r="6" fill="#f6c967" />
+              <circle cx="104" cy="242" r="7" fill="#f6c967" />
+              <circle cx="164" cy="236" r="7" fill="#e04352" />
+              <circle cx="212" cy="248" r="6" fill="#ff9eb5" />
+            </svg>
+            <!-- 5 interactive star buttons injected by app.js -->
+          </div>
+
+          <div id="star-caption" class="star-caption-box">
+            Chạm vào 5 ngôi sao trên cây thông để mở khóa hộp quà nhé ✨
+          </div>
+          <div class="stars-next-wrap">
+            <button type="button" id="btn-to-gift" class="btn btn-primary" hidden>
+              Đi mở hộp quà →
+            </button>
+          </div>
+        </section>
+
+        <!-- STAGE 3 · GIFT BOX (TAP TO OPEN) -->
+        <section id="stage-gift" class="stage" aria-label="Mở hộp quà">
+          <div class="gift-stage-inner">
+            <p class="eyebrow">Quà nhỏ từ Bỏn</p>
+            <h2 class="title-serif">Hộp quà đã sẵn sàng</h2>
+            <p class="subtitle">Chạm vào hộp quà để mở nhé</p>
+
+            <div id="gift-area" class="gift-area" role="button" tabindex="0" aria-label="Chạm để mở hộp quà">
+              <div class="gift-glow"></div>
+              <div class="gift-box">
+                <div class="gift-lid">
+                  <div class="gift-bow"><span></span><span></span></div>
+                </div>
+                <div class="gift-body">
+                  <div class="gift-ribbon-v"></div>
+                  <div class="gift-tag" id="gift-tag">Bỏn ♥ Bun</div>
+                </div>
+              </div>
+              <div id="gift-burst" class="gift-burst"></div>
+            </div>
+
+            <button type="button" id="btn-open-gift" class="btn btn-crimson">
+              Mở hộp quà 🎁
+            </button>
+          </div>
+        </section>
+
+        <!-- STAGE 4 · 3D MEMORY TUNNEL -->
+        <section id="stage-tunnel" class="stage stage--full" aria-label="Đường hầm ký ức">
+          <canvas id="tunnel-canvas"></canvas>
+          <div class="tunnel-hud">
+            <button type="button" id="btn-tunnel-pause" class="btn btn-glass btn-sm">
+              Tạm dừng
+            </button>
+            <button type="button" id="btn-tunnel-skip" class="btn btn-primary btn-sm">
+              Đến thư →
+            </button>
+          </div>
+          <div class="tunnel-progress">
+            <span class="flight-tip" id="tunnel-caption">Đang đi qua những điều dịu dàng...</span>
+            <div class="tunnel-bar">
+              <div id="tunnel-bar-fill" class="tunnel-bar-fill"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 5 · CHIBI COUPLE -->
+        <section id="stage-chibi" class="stage" aria-label="Gửi Bun">
+          <div class="chibi-scene" id="chibi-scene">
+            <div class="arch-banner" id="arch-banner">Bỏn ♥ Bun · 2026</div>
+            <div class="chibi-arch"></div>
+            <div class="arch-lights" id="arch-lights"></div>
+            <div class="chibi-carpet"></div>
+            <div class="chibi-heart-center" aria-hidden="true">♥</div>
+
+            <div class="chibi-couple">
+              <!-- Sender -->
+              <div class="chibi-person">
+                <div class="chibi-head-wrap">
+                  <div class="santa-pom"></div>
+                  <div class="santa-hat"></div>
+                  <div class="chibi-face" id="chibi-face-sender">
+                    <div class="chibi-hair"></div>
+                    <div class="chibi-eye left"></div>
+                    <div class="chibi-eye right"></div>
+                    <div class="chibi-blush left"></div>
+                    <div class="chibi-blush right"></div>
+                    <div class="chibi-smile"></div>
+                  </div>
+                </div>
+                <div class="chibi-body">
+                  <div class="chibi-scarf"></div>
+                </div>
+                <div class="chibi-name" id="chibi-name-sender">Bỏn</div>
+              </div>
+
+              <!-- Recipient -->
+              <div class="chibi-person is-recipient">
+                <div class="chibi-head-wrap">
+                  <div class="santa-pom"></div>
+                  <div class="santa-hat"></div>
+                  <div class="chibi-face" id="chibi-face-recipient">
+                    <div class="chibi-hair is-long"></div>
+                    <div class="chibi-eye left"></div>
+                    <div class="chibi-eye right"></div>
+                    <div class="chibi-blush left"></div>
+                    <div class="chibi-blush right"></div>
+                    <div class="chibi-smile"></div>
+                  </div>
+                </div>
+                <div class="chibi-body is-green">
+                  <div class="chibi-scarf"></div>
+                </div>
+                <div class="chibi-name" id="chibi-name-recipient">Bun</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chibi-caption">
+            <h2 class="title-serif">Anh còn một điều muốn nói với em...</h2>
+            <div class="intro-actions" style="margin-top: 18px">
+              <button type="button" id="btn-to-letter" class="btn btn-primary">
+                Mở lá thư ♥
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- LOVE LETTER -->
+        <section id="stage-letter" class="stage" aria-label="Lá thư Noel gửi Bun">
+          <div class="letter-shell">
+            <article class="letter-card">
+              <div class="letter-top">
+                <span id="letter-monogram">B ♥ B</span>
+                <span id="letter-counter">1 / 3</span>
+              </div>
+              <div id="letter-body" class="letter-body"></div>
+              <div class="letter-sign" id="letter-sign">Noel 2026</div>
+            </article>
+
+            <div class="letter-nav">
+              <button type="button" id="btn-prev-page" class="btn btn-glass btn-sm">
+                ← Trang trước
+              </button>
+              <button type="button" id="btn-next-page" class="btn btn-primary btn-sm">
+                Trang sau →
+              </button>
+            </div>
+
+            <div class="letter-actions">
+              <button type="button" class="btn btn-glass btn-sm" data-audio-toggle>
+                ♪ Tắt nhạc
+              </button>
+              <button type="button" id="btn-save-card" class="btn btn-crimson btn-sm">
+                Lưu thiệp ⬇
+              </button>
+              <button type="button" id="btn-replay" class="btn btn-glass btn-sm">
+                Chơi lại ↻
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="audio.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
